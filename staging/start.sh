@@ -25,6 +25,8 @@ case "$APP_URL" in
 esac
 
 mkdir -p storage/app storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+export JIMI_RICE_MASK="$PWD/storage/app/rice-mask.sqlite"
+gzip -dc staging/rice-mask.sqlite.gz > "$JIMI_RICE_MASK"
 touch "$DB_DATABASE"
 php artisan migrate --force --no-interaction
 php staging/seed.php

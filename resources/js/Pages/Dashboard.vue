@@ -180,7 +180,7 @@
           </div>
         </dl>
         <p class="mt-3 text-xs text-gray-600 dark:text-gray-400">
-          {{ seasonalServiceArea.cellHectares }} ha cells, counted once where first detected in the season.
+          Grid cells of about {{ seasonalServiceArea.cellHectares }} ha, counted once where first detected in the season.
           <template v-if="seasonalServiceArea.tractorsWithGps">
             GPS from {{ seasonalServiceArea.tractorsWithGps.toLocaleString() }} tractors.
           </template>

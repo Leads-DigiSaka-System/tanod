@@ -136,6 +136,44 @@ class TractorServiceAreaEstimatorTest extends TestCase
         $this->assertSame(['available' => false, 'hectares' => 0.0, 'cellHectares' => 0.25, 'cells' => []], $estimator->estimate($sparse));
     }
 
+    #[Test]
+    public function the_rice_mask_counts_moving_fixes_inside_mapped_cells_without_a_speed_gate(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'tanod-rice-');
+        file_put_contents($path, gzdecode(file_get_contents(base_path('staging/rice-mask.sqlite.gz'))));
+        config(['jimi.service_area.rice_mask' => $path]);
+
+        try {
+            $points = array_map(fn (int $step): array => [
+                'lat' => 12.13830,
+                'lng' => 123.28260 + 0.00007 * $step,
+                'gpsTime' => gmdate(DATE_ATOM, 1700000000 + 2 * $step),
+                'positionType' => 'GPS',
+                'segment' => 0,
+                'speed' => 18,
+            ], [0, 1, 2]);
+            $estimator = new TractorServiceAreaEstimator;
+            $estimate = $estimator->estimate($points);
+
+            $this->assertTrue($estimate['riceMaskApplied']);
+            $this->assertTrue($estimate['available']);
+            $this->assertGreaterThan(0.20, $estimate['hectares']);
+            $this->assertCount(1, $estimate['cells']);
+
+            $outside = array_map(fn (array $point): array => [...$point, 'lng' => $point['lng'] + 10], $points);
+            $parked = array_map(fn (array $point): array => [...$point, 'lng' => $points[0]['lng']], $points);
+            $interrupted = $points;
+            $interrupted[2]['gpsTime'] = gmdate(DATE_ATOM, 1700000300);
+
+            $this->assertSame(0.0, $estimator->estimate($outside)['hectares']);
+            $this->assertSame(0.0, $estimator->estimate($parked)['hectares']);
+            $this->assertSame(0.0, $estimator->estimate($interrupted)['hectares']);
+        } finally {
+            unset($estimator);
+            unlink($path);
+        }
+    }
+
     private function fieldPasses(int $east = 0, int $length = 54): array
     {
         return [

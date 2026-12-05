@@ -45,6 +45,7 @@ return [
 
     // Starting thresholds for detecting adjacent, opposing field passes.
     'service_area' => [
+        'rice_mask' => env('JIMI_RICE_MASK'),
         'max_sample_seconds' => 120,
         'min_speed_kph' => 0.8,
         'max_speed_kph' => 12,

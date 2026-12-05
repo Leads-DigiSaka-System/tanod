@@ -85,7 +85,10 @@ class SeasonalServiceArea
             }
         }
 
-        $hectaresByMonth = array_count_values($firstDetected);
+        $hectaresByMonth = [];
+        foreach ($firstDetected as $cell => $month) {
+            $hectaresByMonth[$month] = ($hectaresByMonth[$month] ?? 0.0) + $this->estimator->cellArea($cell);
+        }
         $months = [];
         for ($index = 0; $index < 4; $index++) {
             $month = $season['start']->addMonths($index);
@@ -94,7 +97,7 @@ class SeasonalServiceArea
                 'key' => $key,
                 'label' => $month->format('M Y'),
                 'hectares' => isset($monthlyGps[$key])
-                    ? ($hectaresByMonth[$key] ?? 0) * TractorServiceAreaEstimator::CELL_HECTARES
+                    ? round($hectaresByMonth[$key] ?? 0.0, 2)
                     : null,
                 'upcoming' => $month->gt($season['today']),
             ];
@@ -106,7 +109,7 @@ class SeasonalServiceArea
             'label' => $season['start']->format('M Y').' – '.$season['end']->format('M Y'),
             'nextStartsOn' => $season['start']->addYear()->toDateString(),
             'closed' => $season['today']->gt($season['end']),
-            'hectares' => $observedDays > 0 ? count($firstDetected) * TractorServiceAreaEstimator::CELL_HECTARES : null,
+            'hectares' => $observedDays > 0 ? round(array_sum($hectaresByMonth), 2) : null,
             'cellHectares' => TractorServiceAreaEstimator::CELL_HECTARES,
             'tractorsWithGps' => count($observedDevices),
             'checkedTractorDays' => $checkedDays,

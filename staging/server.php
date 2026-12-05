@@ -25,6 +25,9 @@ $request = Request::capture();
 $kernel = $app->make(Kernel::class);
 $response = $kernel->handle($request);
 $response->headers->set('X-Robots-Tag', 'noindex');
+if (is_file(config('jimi.service_area.rice_mask') ?? '')) {
+    $response->headers->set('X-Tanod-Rice-Mask', '2021');
+}
 if (! getenv('GOOGLE_MAP_KEY')
     && str_contains($response->headers->get('Content-Type', ''), 'text/html')
     && is_file($public.'/staging/maps.js')) {

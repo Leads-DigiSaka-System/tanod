@@ -27,11 +27,27 @@ class TractorServiceAreaEstimator
     /** Cosine of 35 degrees, used for heading changes and opposing lanes. */
     private const HEADING_ALIGNMENT = 0.8191520442889918;
 
+    private const MASK_MIN_FIXES = 3;
+
+    private const MASK_MIN_STEP_METRES = 1;
+
+    private const MASK_MIN_SPREAD_METRES = 12;
+
+    private ?RiceExtentMask $mask = null;
+
+    private array $riceRowAreas = [];
+
     public function version(): string
     {
+        $settings = config('jimi.service_area');
+        unset($settings['rice_mask']);
+        if (($mask = $this->riceMask()) !== null) {
+            $settings['rice_mask'] = $mask->fingerprint;
+        }
+
         return substr(hash('sha256', serialize([
             self::ALGORITHM_VERSION,
-            config('jimi.service_area'),
+            $settings,
             config('jimi.map_type'),
             config('jimi.display_timezone'),
             config('jimi.track_gap_minutes'),
@@ -45,7 +61,14 @@ class TractorServiceAreaEstimator
         $cells = [];
         $latitudes = [];
 
+        $mask = $this->riceMask();
         foreach ($result['cellIds'] as $cell) {
+            if ($mask !== null) {
+                $cells[] = ['bounds' => $mask->bounds($cell)];
+
+                continue;
+            }
+
             [$column, $row] = array_map('intval', explode(':', $cell));
             $west = $column * self::CELL_METRES;
             $cells[] = ['bounds' => [
@@ -58,14 +81,15 @@ class TractorServiceAreaEstimator
 
         return [
             'available' => $result['available'],
-            'hectares' => count($cells) * self::CELL_HECTARES,
+            'hectares' => round(array_sum(array_map($this->cellArea(...), $result['cellIds'])), 2),
+            ...($mask === null ? [] : ['riceMaskApplied' => true]),
             'cellHectares' => self::CELL_HECTARES,
             'cells' => $cells,
         ];
     }
 
     /**
-     * Find 0.25 ha cells with repeated slow passes in a continuous GPS track.
+     * Find cells with evidence of fieldwork in a continuous GPS track.
      * Points come from the cleaned track in chronological order.
      *
      * @return array{available: bool, cellIds: list<string>}
@@ -73,6 +97,10 @@ class TractorServiceAreaEstimator
     public function detectCells(array $points): array
     {
         $settings = config('jimi.service_area');
+        if (($mask = $this->riceMask()) !== null) {
+            return $this->detectRiceCells($points, $mask, $settings['max_sample_seconds']);
+        }
+
         $latitude = deg2rad($points[0]['lat'] ?? 0);
         $eastScale = self::WGS84_SEMI_MAJOR_AXIS * cos($latitude)
             / sqrt(1 - (self::WGS84_ECCENTRICITY * sin($latitude)) ** 2)
@@ -91,6 +119,97 @@ class TractorServiceAreaEstimator
             'available' => $hasObservations,
             'cellIds' => array_keys(array_filter($cellDistances, fn (float $distance): bool => $distance >= $settings['min_cell_distance_metres'])),
         ];
+    }
+
+    public function cellArea(string $cell): float
+    {
+        $mask = $this->riceMask();
+        if ($mask === null) {
+            return self::CELL_HECTARES;
+        }
+
+        [, $row] = explode(':', $cell);
+        if (! isset($this->riceRowAreas[$row])) {
+            $bounds = $mask->bounds($cell);
+            $width = self::EASTING_METRES_PER_RADIAN * deg2rad($bounds['east'] - $bounds['west']);
+            $height = $this->northing($bounds['north']) - $this->northing($bounds['south']);
+            $this->riceRowAreas[$row] = $width * $height / 10000;
+        }
+
+        return $this->riceRowAreas[$row];
+    }
+
+    private function riceMask(): ?RiceExtentMask
+    {
+        $path = config('jimi.service_area.rice_mask');
+
+        return $path ? ($this->mask ??= new RiceExtentMask($path)) : null;
+    }
+
+    /** @return array{available: bool, cellIds: list<string>} */
+    private function detectRiceCells(array $points, RiceExtentMask $mask, int $maxSampleSeconds): array
+    {
+        $evidence = $matched = [];
+        $previous = null;
+        $available = false;
+
+        foreach ($points as $point) {
+            $time = strtotime($point['gpsTime']);
+            if ($time === false || ! in_array($point['positionType'] ?? null, [null, '1', 'GPS'], true)) {
+                $previous = null;
+                $evidence = [];
+
+                continue;
+            }
+
+            $point['time'] = $time;
+            $elapsed = $previous === null ? 0 : $time - $previous['time'];
+            if ($previous !== null && $elapsed > 0 && $elapsed <= $maxSampleSeconds
+                && $previous['segment'] === $point['segment']
+                && $this->gpsDistance($previous, $point) <= self::MAX_STEP_METRES) {
+                $available = true;
+            } else {
+                $evidence = [];
+            }
+
+            $previous = $point;
+            $cell = $mask->cellAt($point['lng'], $point['lat']);
+            if ($cell === null || isset($matched[$cell])) {
+                continue;
+            }
+
+            if (! isset($evidence[$cell])) {
+                $evidence[$cell] = ['first' => $point, 'last' => $point, 'count' => 1, 'spread' => 0.0];
+
+                continue;
+            }
+
+            $visit = $evidence[$cell];
+            if ($this->gpsDistance($visit['last'], $point) < self::MASK_MIN_STEP_METRES) {
+                continue;
+            }
+
+            $visit['last'] = $point;
+            $visit['count']++;
+            $visit['spread'] = max($visit['spread'], $this->gpsDistance($visit['first'], $point));
+            $evidence[$cell] = $visit;
+
+            if ($visit['count'] >= self::MASK_MIN_FIXES && $visit['spread'] >= self::MASK_MIN_SPREAD_METRES) {
+                $matched[$cell] = true;
+                unset($evidence[$cell]);
+            }
+        }
+
+        return ['available' => $available, 'cellIds' => array_keys($matched)];
+    }
+
+    private function gpsDistance(array $first, array $second): float
+    {
+        $latitude = deg2rad(($first['lat'] + $second['lat']) / 2);
+        $east = deg2rad($second['lng'] - $first['lng']) * cos($latitude);
+        $north = deg2rad($second['lat'] - $first['lat']);
+
+        return self::WGS84_SEMI_MAJOR_AXIS * hypot($east, $north);
     }
 
     private function movingPasses(array $points, array $settings, float $eastScale): array
