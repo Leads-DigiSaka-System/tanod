@@ -38,48 +38,66 @@
             </div>
           </div>
           <div class="flex-1 flex flex-col justify-center gap-1.5 text-xs">
-            <div class="flex items-center justify-between py-0.5">
+            <button type="button" @click="openFleetList('online')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-green-500"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">Online now</span>
               </div>
-              <span class="font-bold text-green-600 dark:text-green-400">{{ stats.onlineTractors }}</span>
-            </div>
-            <div class="flex items-center justify-between py-0.5">
+              <span class="flex items-center gap-1 font-bold text-green-600 dark:text-green-400">
+                {{ stats.onlineTractors }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" @click="openFleetList('offlineLessThanDay')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-red-400"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">&lt; 1 day offline</span>
               </div>
-              <span class="font-bold text-red-500 dark:text-red-400">{{ stats.offlineLessThanDay }}</span>
-            </div>
-            <div class="flex items-center justify-between py-0.5">
+              <span class="flex items-center gap-1 font-bold text-red-500 dark:text-red-400">
+                {{ stats.offlineLessThanDay }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" @click="openFleetList('offline1to7Days')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">1 &ndash; 7 days</span>
               </div>
-              <span class="font-bold text-amber-500 dark:text-amber-400">{{ stats.offline1to7Days }}</span>
-            </div>
-            <div class="flex items-center justify-between py-0.5">
+              <span class="flex items-center gap-1 font-bold text-amber-500 dark:text-amber-400">
+                {{ stats.offline1to7Days }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" @click="openFleetList('offline7to30Days')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">1 week &ndash; 1 month</span>
               </div>
-              <span class="font-bold text-yellow-600 dark:text-yellow-400">{{ stats.offline7to30Days }}</span>
-            </div>
-            <div class="flex items-center justify-between py-0.5">
+              <span class="flex items-center gap-1 font-bold text-yellow-600 dark:text-yellow-400">
+                {{ stats.offline7to30Days }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" @click="openFleetList('offline30to100Days')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-orange-400"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">1 &ndash; 3 months</span>
               </div>
-              <span class="font-bold text-orange-500 dark:text-orange-400">{{ stats.offline30to100Days }}</span>
-            </div>
-            <div class="flex items-center justify-between py-0.5">
+              <span class="flex items-center gap-1 font-bold text-orange-500 dark:text-orange-400">
+                {{ stats.offline30to100Days }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" @click="openFleetList('offlineMoreThan100Days')" class="group flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-gray-400"></span>
                 <span class="font-medium text-gray-600 dark:text-gray-300">3+ months</span>
               </div>
-              <span class="font-bold text-gray-500">{{ stats.offlineMoreThan100Days }}</span>
-            </div>
+              <span class="flex items-center gap-1 font-bold text-gray-500">
+                {{ stats.offlineMoreThan100Days }}
+                <svg class="w-3 h-3 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
           </div>
         </div>
 
@@ -96,16 +114,19 @@
         </div>
 
         <!-- PMS Due -->
-        <div class="flex items-center gap-3 rounded-2xl bg-linear-to-br from-orange-50 to-amber-50 dark:from-orange-950/40 dark:to-amber-950/30 px-4 py-3.5 border border-orange-200/60 dark:border-orange-800/30 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)] hover:shadow-[4px_4px_12px_rgba(0,0,0,0.06),-2px_-2px_8px_rgba(255,255,255,1)] dark:hover:shadow-[4px_4px_12px_rgba(0,0,0,0.3),-1px_-1px_4px_rgba(255,255,255,0.03)] transition-shadow">
+        <button type="button" @click="openFleetList('pmsDue')" class="group flex w-full items-center gap-3 rounded-2xl bg-linear-to-br from-orange-50 to-amber-50 dark:from-orange-950/40 dark:to-amber-950/30 px-4 py-3.5 text-left border border-orange-200/60 dark:border-orange-800/30 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)] hover:shadow-[4px_4px_12px_rgba(0,0,0,0.06),-2px_-2px_8px_rgba(255,255,255,1)] dark:hover:shadow-[4px_4px_12px_rgba(0,0,0,0.3),-1px_-1px_4px_rgba(255,255,255,0.03)] hover:ring-1 hover:ring-orange-300/70 dark:hover:ring-orange-700/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500 shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
           </div>
           <div class="min-w-0">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">PMS Due</p>
-            <p class="text-xl font-bold text-orange-600 dark:text-orange-400">{{ stats.pmsDue }}</p>
+            <p class="flex items-center gap-1 text-xl font-bold text-orange-600 dark:text-orange-400">
+              {{ stats.pmsDue }}
+              <svg class="w-3.5 h-3.5 opacity-0 transition-opacity group-hover:opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </p>
             <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Due within schedule</p>
           </div>
-        </div>
+        </button>
 
         <!-- Alerts -->
         <div class="flex items-center gap-3 rounded-2xl bg-linear-to-br from-red-50 to-rose-50 dark:from-red-950/40 dark:to-rose-950/30 px-4 py-3.5 border border-red-200/60 dark:border-red-800/30 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)] hover:shadow-[4px_4px_12px_rgba(0,0,0,0.06),-2px_-2px_8px_rgba(255,255,255,1)] dark:hover:shadow-[4px_4px_12px_rgba(0,0,0,0.3),-1px_-1px_4px_rgba(255,255,255,0.03)] transition-shadow">
@@ -149,9 +170,39 @@
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           </div>
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Users</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">FCA Users</p>
             <p class="text-xl font-bold text-gray-900 dark:text-white">{{ Number(stats.totalUsers || 0).toLocaleString() }} <span class="text-sm font-normal text-gray-400">total</span></p>
-            <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Registered users</p>
+            <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Registered FCA users</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- New GPS Data (replacement trackers) -->
+      <div class="mb-6">
+        <div class="rounded-2xl bg-linear-to-r from-cyan-50 to-sky-50 dark:from-cyan-950/40 dark:to-sky-950/30 px-5 py-4 border border-cyan-200/60 dark:border-cyan-800/30 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)]">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div class="flex shrink-0 items-center gap-3">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cyan-500 shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">New GPS Data</p>
+                <p class="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
+                  {{ Number(stats.newGpsTractors || 0).toLocaleString() }}
+                  <span class="text-sm font-medium text-gray-500 dark:text-gray-400">tractors</span>
+                </p>
+              </div>
+            </div>
+            <div class="hidden sm:block h-12 w-px bg-cyan-200 dark:bg-cyan-800/60"></div>
+            <p class="flex-1 text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+              Newly activated GPS among <span class="font-semibold">distributed tractors</span> with fresh route data only.
+              Units with previous GPS history are excluded.
+            </p>
+            <button v-if="newGpsList.length" type="button" @click="showNewGpsModal = true"
+              class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-cyan-200 bg-white px-3 py-2 text-xs font-semibold text-cyan-700 shadow-sm transition-colors hover:bg-cyan-50 dark:border-cyan-800 dark:bg-gray-800 dark:text-cyan-300 dark:hover:bg-cyan-950/40">
+              View list
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -163,26 +214,26 @@
         <div class="rounded-2xl bg-gray-100 dark:bg-gray-800/60 p-6 border border-gray-200/70 dark:border-gray-700/50 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)]">
           <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-6">Tractor Status</h3>
           <div class="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-0 sm:divide-x divide-gray-200 dark:divide-gray-700">
-            <!-- Activated -->
+            <!-- Active (parked + idle + moving) -->
             <div class="flex-1 flex flex-col items-center px-3">
-              <span class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">Activated</span>
+              <span class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">Active</span>
               <div class="relative w-full max-w-[160px] mx-auto flex justify-center mb-3">
-                <apexchart type="donut" height="120" :options="activatedDonutOptions" :series="activatedDonutSeries" />
+                <apexchart type="donut" height="120" :options="activeDonutOptions" :series="activeDonutSeries" />
               </div>
               <div class="flex items-center gap-2 mt-1">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Activated {{ deviceActivation.activated.toLocaleString() }}</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Active {{ activeCount.toLocaleString() }}</span>
               </div>
             </div>
-            <!-- Inactive -->
+            <!-- Inactive (offline) -->
             <div class="flex-1 flex flex-col items-center px-3">
               <span class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">Inactive</span>
               <div class="relative w-full max-w-[160px] mx-auto flex justify-center mb-3">
-                <apexchart type="donut" height="120" :options="inactivatedDonutOptions" :series="inactivatedDonutSeries" />
+                <apexchart type="donut" height="120" :options="offlineDonutOptions" :series="offlineDonutSeries" />
               </div>
               <div class="flex items-center gap-2 mt-1">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Inactive {{ deviceActivation.inactivated.toLocaleString() }}</span>
+                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Inactive {{ offlineCount.toLocaleString() }}</span>
               </div>
             </div>
           </div>
@@ -240,6 +291,97 @@
         </div>
       </div>
 
+      <!-- Distributions per Month (Full Width) -->
+      <div class="mb-6">
+        <div class="rounded-2xl bg-white dark:bg-gray-800 p-6 border border-gray-200/70 dark:border-gray-700/50 shadow-[3px_3px_8px_rgba(0,0,0,0.04),-2px_-2px_6px_rgba(255,255,255,0.9)] dark:shadow-[3px_3px_8px_rgba(0,0,0,0.2),-1px_-1px_4px_rgba(255,255,255,0.02)]">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Distributions per Month</h3>
+            <div v-if="charts.distributionByMonth?.length" class="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              {{ distributionDateRange }}
+            </div>
+          </div>
+          <div v-if="charts.distributionByMonth?.length" style="height: 350px">
+            <canvas ref="distributionChartRef"></canvas>
+          </div>
+          <div v-else class="flex items-center justify-center h-48 text-sm text-gray-400">No distribution data</div>
+        </div>
+      </div>
+
+      <!-- Fleet status drill-down (tractors + cooperative) -->
+      <Modal :show="showFleetModal" max-width="3xl" @close="showFleetModal = false">
+        <template #header>{{ fleetTitle }}</template>
+
+        <div class="-mx-6 -my-6">
+          <div class="flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-6 py-3 dark:border-gray-600 dark:bg-gray-800/60">
+            <div class="flex items-center gap-2">
+              <span :class="['h-2.5 w-2.5 rounded-full', fleetDot]"></span>
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                {{ fleetList.length }} tractor(s) in this group
+              </p>
+            </div>
+            <input v-model="fleetSearch" type="text" placeholder="Search plate or cooperative…"
+              class="w-56 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-700 placeholder-gray-400 focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200" />
+          </div>
+          <div class="max-h-[60vh] overflow-y-auto">
+            <div class="sticky top-0 z-10 hidden grid-cols-12 gap-2 border-b border-gray-200 bg-white px-6 py-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 sm:grid">
+              <span class="col-span-5">Tractor</span>
+              <span class="col-span-4">Cooperative</span>
+              <span class="col-span-3 text-right">{{ fleetThirdLabel }}</span>
+            </div>
+            <ul class="divide-y divide-gray-100 dark:divide-gray-600">
+              <li v-for="t in fleetFiltered" :key="t.id" class="grid grid-cols-1 gap-1 px-6 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-800/50 sm:grid-cols-12 sm:items-center sm:gap-2">
+                <div class="col-span-5 flex items-center gap-3 min-w-0">
+                  <span :class="['h-2 w-2 shrink-0 rounded-full', fleetDot]"></span>
+                  <div class="min-w-0">
+                    <p class="truncate font-medium text-gray-900 dark:text-white">{{ t.no_plate }}</p>
+                    <p v-if="fleetSubtitle(t)" class="truncate text-[11px] text-gray-400 dark:text-gray-500">{{ fleetSubtitle(t) }}</p>
+                  </div>
+                </div>
+                <p class="col-span-4 truncate pl-5 text-xs text-gray-600 dark:text-gray-300 sm:pl-0" :title="t.coop_name || ''">
+                  {{ t.coop_name || '—' }}
+                </p>
+                <p class="col-span-3 pl-5 text-[11px] sm:pl-0 sm:text-right" :class="isPmsDue && t.overdue_hours > 0 ? 'font-semibold text-red-500 dark:text-red-400' : 'text-gray-400 dark:text-gray-500'">
+                  {{ fleetValue(t) }}
+                </p>
+              </li>
+            </ul>
+            <div v-if="!fleetFiltered.length" class="px-6 py-10 text-center text-sm text-gray-400">
+              {{ fleetList.length ? 'No tractors match your search.' : 'No tractors in this group.' }}
+            </div>
+          </div>
+        </div>
+      </Modal>
+
+      <!-- New GPS Data list -->
+      <Modal :show="showNewGpsModal" max-width="4xl" @close="showNewGpsModal = false">
+        <template #header>New GPS Data (Distributed)</template>
+
+        <div class="-mx-6 -my-6">
+          <div class="flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-6 py-3 dark:border-gray-600 dark:bg-gray-800/60">
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              {{ newGpsList.length }} distributed tractor(s) with newly activated GPS
+            </p>
+          </div>
+          <div class="max-h-[60vh] overflow-y-auto">
+            <div class="sticky top-0 z-10 grid grid-cols-1 gap-2 border-b border-gray-200 bg-white px-6 py-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 sm:grid-cols-2">
+              <span>Tractor</span>
+              <span class="sm:text-right">Cooperative</span>
+            </div>
+            <ul class="divide-y divide-gray-100 dark:divide-gray-600">
+              <li v-for="t in newGpsList" :key="t.id" class="grid grid-cols-1 gap-1 px-6 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-800/50 sm:grid-cols-2 sm:gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="h-2 w-2 shrink-0 rounded-full bg-cyan-500"></span>
+                  <p class="font-medium text-gray-900 dark:text-white">{{ t.no_plate }}</p>
+                </div>
+                <p class="truncate pl-5 text-xs text-gray-500 dark:text-gray-400 sm:pl-0 sm:text-right" :title="t.coop_name || ''">{{ t.coop_name || '—' }}</p>
+              </li>
+            </ul>
+            <div v-if="!newGpsList.length" class="px-6 py-10 text-center text-sm text-gray-400">No tractors with new GPS data yet.</div>
+          </div>
+        </div>
+      </Modal>
+
     </template>
 
     <!-- Non-admin fallback -->
@@ -275,6 +417,7 @@ import { Head, Link } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import StatCard from '@/Components/StatCard.vue'
 import StatusBadge from '@/Components/StatusBadge.vue'
+import Modal from '@/Components/Modal.vue'
 import VueApexCharts from 'vue3-apexcharts'
 import { Chart, registerables } from 'chart.js'
 Chart.register(...registerables)
@@ -284,7 +427,63 @@ const props = defineProps({
   stats: Object, charts: Object, recentAlerts: Array, recentBookings: Array,
   maintenanceDueList: Array, pendingBookings: Array, myTractors: Array,
   pendingTasks: Array, myBookings: Array, availableTractors: Array, recentFeedback: Array,
+  newGpsTractorList: Array, newGpsCutoff: String,
+  fleetTractorLists: Object,
 })
+
+const showNewGpsModal = ref(false)
+const newGpsList = computed(() => props.newGpsTractorList || [])
+
+// ── Fleet number drill-down (which tractors / which cooperative) ──
+const fleetMeta = {
+  online: { title: 'Online Now', dot: 'bg-green-500', text: 'text-green-600 dark:text-green-400' },
+  offlineLessThanDay: { title: 'Offline — Less Than 1 Day', dot: 'bg-red-400', text: 'text-red-500 dark:text-red-400' },
+  offline1to7Days: { title: 'Offline — 1 to 7 Days', dot: 'bg-amber-400', text: 'text-amber-500 dark:text-amber-400' },
+  offline7to30Days: { title: 'Offline — 1 Week to 1 Month', dot: 'bg-yellow-500', text: 'text-yellow-600 dark:text-yellow-400' },
+  offline30to100Days: { title: 'Offline — 1 to 3 Months', dot: 'bg-orange-400', text: 'text-orange-500 dark:text-orange-400' },
+  offlineMoreThan100Days: { title: 'Offline — 3+ Months', dot: 'bg-gray-400', text: 'text-gray-500' },
+  pmsDue: { title: 'PMS Due Tractors', dot: 'bg-orange-500', text: 'text-orange-600 dark:text-orange-400' },
+}
+
+const showFleetModal = ref(false)
+const activeFleetKey = ref('online')
+const fleetTitle = computed(() => fleetMeta[activeFleetKey.value]?.title ?? 'Tractors')
+const fleetDot = computed(() => fleetMeta[activeFleetKey.value]?.dot ?? 'bg-gray-400')
+const fleetList = computed(() => props.fleetTractorLists?.[activeFleetKey.value] || [])
+const isPmsDue = computed(() => activeFleetKey.value === 'pmsDue')
+const fleetThirdLabel = computed(() => (isPmsDue.value ? 'Running Hrs / Next PMS' : 'Last Seen'))
+
+function fleetValue(t) {
+  if (isPmsDue.value) {
+    const hours = Number(t.running_hours || 0).toLocaleString()
+    const next = Number(t.next_pms_hours || 0).toLocaleString()
+    return `${hours} / ${next} hrs`
+  }
+  return t.last_seen_at || 'Never reported'
+}
+
+function fleetSubtitle(t) {
+  if (isPmsDue.value) {
+    return t.last_service_at ? `Last PMS: ${t.last_service_at}` : 'No PMS record yet'
+  }
+  return t.name || ''
+}
+const fleetSearch = ref('')
+const fleetFiltered = computed(() => {
+  const q = fleetSearch.value.trim().toLowerCase()
+  if (!q) return fleetList.value
+  return fleetList.value.filter(t =>
+    String(t.no_plate || '').toLowerCase().includes(q)
+    || String(t.name || '').toLowerCase().includes(q)
+    || String(t.coop_name || '').toLowerCase().includes(q)
+  )
+})
+
+function openFleetList(key) {
+  activeFleetKey.value = key
+  fleetSearch.value = ''
+  showFleetModal.value = true
+}
 
 const todayDate = computed(() => new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }))
 const formatTitle = (key) => key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim()
@@ -296,10 +495,13 @@ const getStatColor = (key) => {
 }
 
 
-// Activation
-const deviceActivation = computed(() => props.charts?.deviceActivation || { total: 0, activated: 0, inactivated: 0 })
-const activationActivatedPercent = computed(() => deviceActivation.value.total > 0 ? Math.round((deviceActivation.value.activated / deviceActivation.value.total) * 100 * 100) / 100 : 0)
-const activationInactivatedPercent = computed(() => deviceActivation.value.total > 0 ? Math.round((deviceActivation.value.inactivated / deviceActivation.value.total) * 100 * 100) / 100 : 0)
+// Tractor Status (Active = parked + idle + moving, Inactive = offline)
+const tractorStatusBreakdown = computed(() => props.charts?.tractorStatusBreakdown || { active: 0, offline: 0 })
+const activeCount = computed(() => tractorStatusBreakdown.value.active || 0)
+const offlineCount = computed(() => tractorStatusBreakdown.value.offline || 0)
+const statusTotal = computed(() => activeCount.value + offlineCount.value || 1)
+const activePercent = computed(() => Math.round((activeCount.value / statusTotal.value) * 1000) / 10)
+const offlinePercent = computed(() => Math.round((offlineCount.value / statusTotal.value) * 1000) / 10)
 
 // Tractor Status donut charts
 const buildStatusDonut = (percent, color) => ({
@@ -311,10 +513,10 @@ const buildStatusDonut = (percent, color) => ({
   legend: { show: false },
   tooltip: { enabled: false },
 })
-const activatedDonutSeries = computed(() => [activationActivatedPercent.value, 100 - activationActivatedPercent.value])
-const activatedDonutOptions = computed(() => buildStatusDonut(activationActivatedPercent.value, '#3b82f6'))
-const inactivatedDonutSeries = computed(() => [activationInactivatedPercent.value, 100 - activationInactivatedPercent.value])
-const inactivatedDonutOptions = computed(() => buildStatusDonut(activationInactivatedPercent.value, '#f43f5e'))
+const activeDonutSeries = computed(() => [activePercent.value, 100 - activePercent.value])
+const activeDonutOptions = computed(() => buildStatusDonut(activePercent.value, '#22c55e'))
+const offlineDonutSeries = computed(() => [offlinePercent.value, 100 - offlinePercent.value])
+const offlineDonutOptions = computed(() => buildStatusDonut(offlinePercent.value, '#ef4444'))
 
 // PMS Schedule
 const pmsSchedule = computed(() => props.charts?.pmsScheduleBreakdown || { finished: 0, upcoming: 0, due: 0 })
@@ -345,22 +547,23 @@ const groupSparkOptions = computed(() => ({
   colors: ['#a78bfa'],
 }))
 
-// Activation per Month — Chart.js
+// Monthly line charts — Chart.js (shared builder)
 const activationChartRef = ref(null)
+const distributionChartRef = ref(null)
 let activationChartInstance = null
+let distributionChartInstance = null
 
-const activationDateRange = computed(() => {
-  const data = props.charts?.activationByMonth || []
-  if (!data.length) return ''
-  return data[0].month + ' – ' + data[data.length - 1].month
-})
+const monthRange = (data) => (!data?.length ? '' : data[0].month + ' – ' + data[data.length - 1].month)
+const activationDateRange = computed(() => monthRange(props.charts?.activationByMonth))
+const distributionDateRange = computed(() => monthRange(props.charts?.distributionByMonth))
 
-function buildActivationChart() {
-  if (!activationChartRef.value) return
-  const data = props.charts?.activationByMonth || []
-  if (!data.length) return
+function hexToRgba(hex, alpha) {
+  const n = parseInt(hex.replace('#', ''), 16)
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`
+}
 
-  if (activationChartInstance) activationChartInstance.destroy()
+function buildMonthLineChart(canvas, data, { color, label }) {
+  if (!canvas || !data?.length) return null
 
   const labels = data.map(d => d.month)
   const values = data.map(d => d.count)
@@ -369,27 +572,27 @@ function buildActivationChart() {
 
   const isDark = document.documentElement.classList.contains('dark')
   const gridColor = isDark ? 'rgba(75,85,99,0.3)' : 'rgba(229,231,235,0.8)'
-  const textColor = isDark ? '#9ca3af' : '#9ca3af'
+  const textColor = '#9ca3af'
 
-  activationChartInstance = new Chart(activationChartRef.value, {
+  return new Chart(canvas, {
     type: 'line',
     data: {
       labels,
       datasets: [{
-        label: 'Activations',
+        label,
         data: values,
-        borderColor: '#2563eb',
+        borderColor: color,
         backgroundColor: (ctx) => {
           const gradient = ctx.chart.ctx.createLinearGradient(0, 0, 0, ctx.chart.height)
-          gradient.addColorStop(0, 'rgba(37,99,235,0.25)')
-          gradient.addColorStop(1, 'rgba(37,99,235,0.01)')
+          gradient.addColorStop(0, hexToRgba(color, 0.25))
+          gradient.addColorStop(1, hexToRgba(color, 0.01))
           return gradient
         },
         fill: true,
         tension: 0.3,
         borderWidth: 3,
         pointRadius: 6,
-        pointBackgroundColor: '#2563eb',
+        pointBackgroundColor: color,
         pointBorderColor: '#fff',
         pointBorderWidth: 3,
         pointHoverRadius: 9,
@@ -427,7 +630,18 @@ function buildActivationChart() {
   })
 }
 
-onMounted(() => { nextTick(() => buildActivationChart()) })
+function buildActivationChart() {
+  if (activationChartInstance) { activationChartInstance.destroy(); activationChartInstance = null }
+  activationChartInstance = buildMonthLineChart(activationChartRef.value, props.charts?.activationByMonth, { color: '#2563eb', label: 'Activations' })
+}
+
+function buildDistributionChart() {
+  if (distributionChartInstance) { distributionChartInstance.destroy(); distributionChartInstance = null }
+  distributionChartInstance = buildMonthLineChart(distributionChartRef.value, props.charts?.distributionByMonth, { color: '#059669', label: 'Distributions' })
+}
+
+onMounted(() => { nextTick(() => { buildActivationChart(); buildDistributionChart() }) })
 watch(() => props.charts?.activationByMonth, () => { nextTick(() => buildActivationChart()) }, { deep: true })
+watch(() => props.charts?.distributionByMonth, () => { nextTick(() => buildDistributionChart()) }, { deep: true })
 
 </script>
