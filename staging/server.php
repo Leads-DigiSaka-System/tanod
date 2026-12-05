@@ -28,12 +28,13 @@ $response->headers->set('X-Robots-Tag', 'noindex');
 if (is_file(config('jimi.service_area.rice_mask') ?? '')) {
     $response->headers->set('X-Tanod-Rice-Mask', '2021');
 }
+$mapScript = $public.'/staging/maps.js';
 if (! getenv('GOOGLE_MAP_KEY')
     && str_contains($response->headers->get('Content-Type', ''), 'text/html')
-    && is_file($public.'/staging/maps.js')) {
-    $sampleMap = getenv('TANOD_STAGING_FLEET_MODE') === 'sample' ? 'true' : 'false';
+    && is_file($mapScript)) {
+    $mapVersion = substr(hash_file('sha256', $mapScript), 0, 12);
     $stagingAssets = '<link rel="stylesheet" href="/staging/leaflet.css"><script src="/staging/leaflet.js"></script>'
-        .'<script src="/staging/maps.js" data-sample-map="'.$sampleMap.'"></script>';
+        .'<script src="/staging/maps.js?v='.$mapVersion.'"></script>';
     $response->setContent(str_replace('</head>', $stagingAssets.'</head>', $response->getContent()));
 }
 $response->send();

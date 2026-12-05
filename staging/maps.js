@@ -1,6 +1,17 @@
 (() => {
   const L = window.L;
-  const sampleMap = document.currentScript?.dataset.sampleMap === 'true';
+  const basemaps = {
+    roadmap: {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      maxNativeZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    },
+    terrain: {
+      url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+      maxNativeZoom: 17,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, SRTM | &copy; <a href="https://opentopomap.org/about#verwendung">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>)',
+    },
+  };
   const toLatLng = point => {
     if (typeof point.lat === 'function') return L.latLng(point.lat(), point.lng());
     return L.latLng(point.lat, point.lng);
@@ -37,12 +48,7 @@
     constructor(container, options) {
       this.map = L.map(container, { minZoom: 4, maxZoom: 19, zoomControl: false });
       this.map.setView(toLatLng(options.center), options.zoom);
-      if (sampleMap) {
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        }).addTo(this.map);
-      }
+      this.setMapTypeId(options.mapTypeId);
       L.control.zoom({ position: 'bottomright' }).addTo(this.map);
       L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(this.map);
     }
@@ -58,7 +64,15 @@
     }
     panTo(point) { this.map.panTo(toLatLng(point)); }
     setCenter(point) { this.map.setView(toLatLng(point), this.map.getZoom()); }
-    setMapTypeId() {}
+    setMapTypeId(type) {
+      const selected = Object.hasOwn(basemaps, type) ? type : 'roadmap';
+      if (selected === this.mapTypeId) return;
+
+      const { url, maxNativeZoom, attribution } = basemaps[selected];
+      this.basemap?.remove();
+      this.basemap = L.tileLayer(url, { maxNativeZoom, maxZoom: 19, attribution }).addTo(this.map);
+      this.mapTypeId = selected;
+    }
     addListener(event, callback) {
       this.map.on('moveend', callback);
       return { remove: () => this.map.off('moveend', callback) };
@@ -128,6 +142,7 @@
 
   window.google = { maps: {
     Map: StagingMap,
+    stagingBasemapIds: Object.keys(basemaps),
     LatLng,
     LatLngBounds,
     Polyline,

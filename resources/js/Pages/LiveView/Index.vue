@@ -746,7 +746,8 @@ const followError = ref('');
 const refreshCountdown = ref(10);
 const refreshIntervalSec = ref(10);
 const gpsCorrection = ref(false);
-const currentMapType = ref('satellite');
+const stagingBasemapIds = window.google?.maps?.stagingBasemapIds;
+const currentMapType = ref(stagingBasemapIds ? 'roadmap' : 'satellite');
 
 // Tracks
 const trackDeviceId = ref('');
@@ -818,7 +819,7 @@ const mapTypes = [
   { id: 'roadmap', label: 'Map' },
   { id: 'satellite', label: 'Satellite' },
   { id: 'terrain', label: 'Terrain' },
-];
+].filter(({ id }) => !stagingBasemapIds || stagingBasemapIds.includes(id));
 
 const GOOGLE_MAP_DEMO_ID = 'DEMO_MAP_ID';
 const DISPLAY_TIME_ZONE = 'Asia/Manila';
