@@ -33,6 +33,9 @@ class User extends Authenticatable
         'city',
         'barangay',
         'organization_name',
+        'declared_association_member',
+        'declared_association_name',
+        'declared_da_rcef_tractor_recipient',
         'deletion_requested_at',
         'deletion_scheduled_for',
     ];
@@ -49,6 +52,8 @@ class User extends Authenticatable
             'phone_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'declared_association_member' => 'boolean',
+            'declared_da_rcef_tractor_recipient' => 'boolean',
             'must_change_password' => 'boolean',
             'tps_assign_all_tractors' => 'boolean',
             'deletion_requested_at' => 'datetime',

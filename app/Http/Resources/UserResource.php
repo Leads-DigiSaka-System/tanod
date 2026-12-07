@@ -9,6 +9,9 @@ class UserResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $showDeclarations = $request->user()?->is($this->resource)
+            || $request->routeIs('api.auth.register', 'api.auth.login');
+
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -29,6 +32,9 @@ class UserResource extends JsonResource
             'email_verified_at' => $this->email_verified_at,
             'phone_verified_at' => $this->phone_verified_at,
             'organization_name' => $this->organization_name,
+            'declared_association_member' => $this->when($showDeclarations, fn () => $this->declared_association_member),
+            'declared_association_name' => $this->when($showDeclarations, fn () => $this->declared_association_name),
+            'declared_da_rcef_tractor_recipient' => $this->when($showDeclarations, fn () => $this->declared_da_rcef_tractor_recipient),
             'deletion_requested_at' => $this->deletion_requested_at,
             'deletion_scheduled_for' => $this->deletion_scheduled_for,
             'created_at' => $this->created_at,
