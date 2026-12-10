@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterApiUserRequest extends FormRequest
 {
@@ -21,6 +22,14 @@ class RegisterApiUserRequest extends FormRequest
             'password' => 'required|string|min:6|confirmed',
             'device_name' => 'nullable|string|max:255',
             'organization_name' => 'nullable|string|max:255',
+            'declared_association_member' => ['nullable', 'boolean'],
+            'declared_association_name' => [
+                Rule::requiredIf($this->boolean('declared_association_member')),
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'declared_da_rcef_tractor_recipient' => ['nullable', 'boolean'],
         ];
     }
 

@@ -9,6 +9,10 @@ class Booking extends Model
 {
     use SoftDeletes;
 
+    public const PAYMENT_REQUIRED = 'payment_required';
+
+    public const ASSOCIATION_NO_FEE = 'association_no_fee';
+
     protected $fillable = [
         'tractor_id',
         'slot_id',
@@ -23,6 +27,7 @@ class Booking extends Model
         'purpose',
         'farm_area_hectares',
         'cost',
+        'payment_type',
         'notes',
         'rejection_reason',
         'kilometer',
