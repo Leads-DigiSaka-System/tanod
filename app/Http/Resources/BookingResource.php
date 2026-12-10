@@ -28,6 +28,7 @@ class BookingResource extends JsonResource
             'purpose' => $this->purpose,
             'farm_area_hectares' => $this->farm_area_hectares,
             'cost' => $this->cost,
+            'payment_type' => $this->payment_type,
             'status' => $this->status,
             'notes' => $this->notes,
             'created_at' => $this->created_at,

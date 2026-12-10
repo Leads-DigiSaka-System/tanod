@@ -47,6 +47,9 @@ class MobileAuthTest extends TestCase
             'password' => 'secret1',
             'password_confirmation' => 'secret1',
             'device_name' => 'Tanod Mobile Test Device',
+            'declared_association_member' => true,
+            'declared_association_name' => 'Sample Irrigators Association',
+            'declared_da_rcef_tractor_recipient' => false,
         ]);
 
         $response->assertCreated()
@@ -58,6 +61,12 @@ class MobileAuthTest extends TestCase
 
         $this->assertNotNull($user);
         $this->assertTrue($user->hasRole('farmer'));
+        $this->assertNull($user->fca_id);
+        $this->assertTrue($user->declared_association_member);
+        $this->assertSame('Sample Irrigators Association', $user->declared_association_name);
+        $this->assertFalse($user->declared_da_rcef_tractor_recipient);
+        $response->assertJsonPath('user.declared_association_member', true)
+            ->assertJsonPath('user.declared_da_rcef_tractor_recipient', false);
         $this->assertNotEmpty($response->json('token'));
     }
 

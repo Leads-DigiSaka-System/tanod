@@ -12,6 +12,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ApiBookingController extends Controller
 {
@@ -72,6 +74,7 @@ class ApiBookingController extends Controller
             'purpose' => 'required|string|max:500',
             'farm_area_hectares' => 'nullable|numeric|min:0',
             'cost' => 'nullable|numeric|min:0',
+            'payment_type' => ['sometimes', 'required', Rule::in([Booking::PAYMENT_REQUIRED, Booking::ASSOCIATION_NO_FEE])],
             'notes' => 'nullable|string|max:1000',
         ]);
 
@@ -115,6 +118,13 @@ class ApiBookingController extends Controller
             return response()->json([
                 'message' => 'This tractor is already booked for the selected schedule. Please pick a different date or time.',
             ], 422);
+        }
+
+        if (($data['payment_type'] ?? null) === Booking::ASSOCIATION_NO_FEE) {
+            $farmer = empty($data['farmer_id']) ? $user : $user->farmers()->find($data['farmer_id']);
+            $this->validateAssociationBooking($farmer, (int) $data['tractor_id']);
+
+            $data['cost'] = 0;
         }
 
         $data['booked_by'] = $user->id;
@@ -219,8 +229,23 @@ class ApiBookingController extends Controller
             'purpose' => 'sometimes|required|string|max:500',
             'farm_area_hectares' => 'nullable|numeric|min:0',
             'cost' => 'nullable|numeric|min:0',
+            'payment_type' => ['sometimes', 'required', Rule::in([Booking::PAYMENT_REQUIRED, Booking::ASSOCIATION_NO_FEE])],
             'notes' => 'nullable|string|max:1000',
         ]);
+
+        if (($data['payment_type'] ?? $booking->payment_type) === Booking::ASSOCIATION_NO_FEE
+            && array_intersect(['payment_type', 'tractor_id', 'cost'], array_keys($data))) {
+            $this->validateAssociationBooking(
+                $booking->farmer_id ? $booking->farmer : $booking->bookedBy,
+                (int) ($data['tractor_id'] ?? $booking->tractor_id),
+            );
+
+            $data['cost'] = 0;
+        } elseif (($data['payment_type'] ?? null) === Booking::PAYMENT_REQUIRED
+            && $booking->payment_type === Booking::ASSOCIATION_NO_FEE
+            && ! array_key_exists('cost', $data)) {
+            $data['cost'] = null;
+        }
 
         // Farmer edits reset status to pending (needs re-approval)
         if ($isFarmerOwner && ! $isFca && ! $user->hasAnyRole(['super-admin', 'sub-admin'])) {
@@ -301,6 +326,18 @@ class ApiBookingController extends Controller
         BookingStatusUpdated::dispatch($booking, 'rejected', [$booking->booked_by]);
 
         return new BookingResource($booking->load(['tractor', 'bookedBy', 'approvedBy', 'farmer']));
+    }
+
+    private function validateAssociationBooking(?User $beneficiary, int $tractorId): void
+    {
+        if ($beneficiary?->is_active && $beneficiary->hasAnyRole(['fca', 'farmer'])
+            && in_array($tractorId, $beneficiary->accessibleTractorIds(), true)) {
+            return;
+        }
+
+        throw ValidationException::withMessages([
+            'payment_type' => 'No-fee booking is available for tractors distributed to your verified association.',
+        ]);
     }
 
     private function sendFcmToFarmer(int $farmerId, Booking $booking): void

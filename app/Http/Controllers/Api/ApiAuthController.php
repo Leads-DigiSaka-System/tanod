@@ -101,6 +101,11 @@ class ApiAuthController extends Controller
                 'password' => Hash::make($validated['password']),
                 'is_active' => true,
                 'organization_name' => $validated['organization_name'] ?? null,
+                'declared_association_member' => $validated['declared_association_member'] ?? null,
+                'declared_association_name' => ($validated['declared_association_member'] ?? false)
+                    ? $validated['declared_association_name']
+                    : null,
+                'declared_da_rcef_tractor_recipient' => $validated['declared_da_rcef_tractor_recipient'] ?? null,
             ]);
 
             $user->assignRole($validated['role']);
